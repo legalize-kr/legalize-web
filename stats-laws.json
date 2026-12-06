@@ -1,6 +1,6 @@
 {
   "total": 5784,
-  "amendments": 106082,
+  "amendments": 106083,
   "types": {
     "대통령령": 2039,
     "법률": 1764,
@@ -59,6 +59,6 @@
     "헌법": 1,
     "환경부령": 1
   },
-  "generated_at": "2026-12-05T22:59:30.044Z",
+  "generated_at": "2026-12-06T23:08:56.599Z",
   "source_repo": "legalize-kr/legalize-kr"
 }
