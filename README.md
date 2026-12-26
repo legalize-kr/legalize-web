@@ -42,8 +42,9 @@ npm run images:prepare  # 이미지 인덱스 재생성 + local-images 링크
 
 - 통계 파일명은 `stats-{domain}.json` 규칙을 사용합니다. 현재 domain은 `laws`, `precedents`, `ordinances`, `admrules`입니다.
 - `npm run stats:generate`는 `legalize-kr`, `precedent-kr`, `ordinance-kr`, `admrule-kr` 저장소를 읽어 통계를 생성합니다.
-- 배포 워크플로는 매일 02:00 KST에 네 결과 저장소를 blob 없이 체크아웃하고 통계를 다시 계산합니다. 변경된 `stats-*.json`은 모두 `chore: update dataset stats` 단일 커밋으로 처리합니다.
-- 일반 `push` 빌드는 커밋된 `stats-*.json`을 사용하므로, 통계 갱신은 하루 1회 스케줄 또는 수동 workflow 실행에서만 일어납니다.
+- 매일 02:00 KST로 예약된 웹 작업은 직전 19:00 KST부터 시작한 `legalize-pipeline`의 법령, 판례, 행정규칙, 자치법규 일일 갱신이 모두 성공한 뒤에 네 결과 저장소를 읽습니다. 변경된 `stats-*.json`은 `chore: update dataset stats` 단일 커밋으로 처리합니다.
+- `main`의 예약 실행만 확인합니다. 실행이 없거나 진행 중이면 5분마다 최대 4시간 확인합니다. 갱신 실패, 취소, 조회 오류 또는 시간 초과 시 정기 빌드와 배포를 중단합니다. 결과 저장소를 발행하지 않는 `Daily Cache Refresh`는 기다리지 않습니다.
+- 일부만 수집할 수 있는 수동 갱신은 예약 실행을 대체하지 않습니다. 장애 복구 후에는 네 저장소의 발행 결과를 확인하고 `Build & Deploy`를 수동 실행하면 대기 검사 없이 통계를 다시 계산합니다. 일반 `push` 빌드는 커밋된 통계를 사용합니다. 배포 작업은 실행 중인 작업을 취소하지 않고 차례로 처리합니다.
 - 로컬에서 저장소 위치가 기본 레이아웃과 다르면 `LEGALIZE_LAWS_DIR`, `LEGALIZE_PRECEDENTS_DIR`, `LEGALIZE_ORDINANCES_DIR`, `LEGALIZE_ADMRULES_DIR` 환경변수로 경로를 지정합니다.
 - 이미지: `npm run images:prepare`가 파이프라인의 `images export`를 호출해 `public/data/images/`로 샤딩 export합니다. 일반 `npm install`이나 `npm run dev`에서는 이미지 인덱스를 다시 쓰지 않습니다.
 
